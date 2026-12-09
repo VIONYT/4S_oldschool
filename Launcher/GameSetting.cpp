@@ -2,6 +2,7 @@
 //
 
 #include "stdafx.h"
+#include "IniReg.h"
 #include "4Story.h"
 #include "GameSetting.h"
 #include ".\gamesetting.h"
@@ -209,10 +210,10 @@ BOOL CGameSetting::ReadRegistry()
 
 	strRegSubKey.Format(_T("%s%s"), REG_SUBKEY, strSubkey);
 
-	err = RegOpenKey(hKey, strRegSubKey, &hKeyRet);
+	err = IniRegOpenKey(hKey, strRegSubKey, &hKeyRet);
 	if(ERROR_SUCCESS != err)
 	{
-		RegCloseKey(hKeyRet);
+		IniRegCloseKey(hKeyRet);
 		hKey = HKEY_LOCAL_MACHINE;		
 	}
 
@@ -225,7 +226,7 @@ BOOL CGameSetting::ReadRegistry()
 	// 창모드
 	cbdata = 1024;
 	memset(data, 0, 1024);	
-	err = RegQueryValueEx(hKeyRet, _T("WindowedMode"), NULL, &type, data, &cbdata);
+	err = IniRegQueryValueEx(hKeyRet, _T("WindowedMode"), NULL, &type, data, &cbdata);
 
 	if( ERROR_SUCCESS != err || type != REG_SZ)
 		return TRUE;
@@ -241,7 +242,7 @@ BOOL CGameSetting::ReadRegistry()
 	// 배경 그림자
 	cbdata = 1024;
 	memset(data, 0, 1024);
-	err = RegQueryValueEx(hKeyRet, _T("MapSHADOW") , NULL, &type, data, &cbdata);
+	err = IniRegQueryValueEx(hKeyRet, _T("MapSHADOW") , NULL, &type, data, &cbdata);
 	if( ERROR_SUCCESS != err || type != REG_DWORD)
 		return TRUE;
 	m_bBGShadow = *((LPWORD)data);
@@ -249,7 +250,7 @@ BOOL CGameSetting::ReadRegistry()
 	// 던전 라이트 맵
 	cbdata = 1024;
 	memset(data, 0, 1024);
-	err = RegQueryValueEx(hKeyRet, _T("DLIGHTMAP") , NULL, &type, data, &cbdata);
+	err = IniRegQueryValueEx(hKeyRet, _T("DLIGHTMAP") , NULL, &type, data, &cbdata);
 	if( ERROR_SUCCESS != err || type != REG_DWORD)
 		return TRUE;
 	m_bDLightMap = *((LPWORD)data);
@@ -257,7 +258,7 @@ BOOL CGameSetting::ReadRegistry()
 	// 배경 특수효과
 	cbdata = 1024;
 	memset(data, 0, 1024);
-	err = RegQueryValueEx(hKeyRet, _T("MapSFX") , NULL, &type, data, &cbdata);
+	err = IniRegQueryValueEx(hKeyRet, _T("MapSFX") , NULL, &type, data, &cbdata);
 	if( ERROR_SUCCESS != err || type != REG_DWORD)
 		return TRUE;
 	m_bBGSFX = *((LPWORD)data);
@@ -265,7 +266,7 @@ BOOL CGameSetting::ReadRegistry()
 	// 필드 라이트 맵
 	cbdata = 1024;
 	memset(data, 0, 1024);
-	err = RegQueryValueEx(hKeyRet, _T("FLIGHTMAP") , NULL, &type, data, &cbdata);
+	err = IniRegQueryValueEx(hKeyRet, _T("FLIGHTMAP") , NULL, &type, data, &cbdata);
 	if( ERROR_SUCCESS != err || type != REG_DWORD)
 		return TRUE;
 	m_bFLightMap = *((LPWORD)data);
@@ -273,7 +274,7 @@ BOOL CGameSetting::ReadRegistry()
 	// 원경 이미지
 	cbdata = 1024;
 	memset(data, 0, 1024);
-	err = RegQueryValueEx(hKeyRet, _T("FarIMAGE") , NULL, &type, data, &cbdata);
+	err = IniRegQueryValueEx(hKeyRet, _T("FarIMAGE") , NULL, &type, data, &cbdata);
 	if( ERROR_SUCCESS != err || type != REG_DWORD)
 		return TRUE;
 	m_bFarImg = *((LPWORD)data);
@@ -282,7 +283,7 @@ BOOL CGameSetting::ReadRegistry()
 	// 캐릭터 품질	
 	cbdata = 1024;
 	memset(data, 0, 1024);
-	err = RegQueryValueEx(hKeyRet, _T("ObjDETAIL") , NULL, &type, data, &cbdata);
+	err = IniRegQueryValueEx(hKeyRet, _T("ObjDETAIL") , NULL, &type, data, &cbdata);
 	if( ERROR_SUCCESS != err || type != REG_DWORD)
 		return TRUE;
 	m_dwObjDetailValue = *((LPWORD)data);
@@ -290,7 +291,7 @@ BOOL CGameSetting::ReadRegistry()
 	// 지형품질
 	cbdata = 1024;
 	memset(data, 0, 1024);
-	err = RegQueryValueEx(hKeyRet, _T("MapDETAIL") , NULL, &type, data, &cbdata);
+	err = IniRegQueryValueEx(hKeyRet, _T("MapDETAIL") , NULL, &type, data, &cbdata);
 	if( ERROR_SUCCESS != err || type != REG_DWORD)
 		return TRUE;
 	m_dwMapDetailValue = *((LPWORD)data);
@@ -298,7 +299,7 @@ BOOL CGameSetting::ReadRegistry()
 	// 텍스쳐품질
 	cbdata = 1024;
 	memset(data, 0, 1024);
-	err = RegQueryValueEx(hKeyRet, _T("TextureDETAIL") , NULL, &type, data, &cbdata);
+	err = IniRegQueryValueEx(hKeyRet, _T("TextureDETAIL") , NULL, &type, data, &cbdata);
 	if( ERROR_SUCCESS != err || type != REG_DWORD)
 		return TRUE;
 	m_dwTextureDetailValue = *((LPWORD)data);
@@ -306,7 +307,7 @@ BOOL CGameSetting::ReadRegistry()
 	// 시야 거리
 	cbdata = 1024;
 	memset(data, 0, 1024);
-	err = RegQueryValueEx(hKeyRet, _T("OBJRange") , NULL, &type, data, &cbdata);
+	err = IniRegQueryValueEx(hKeyRet, _T("OBJRange") , NULL, &type, data, &cbdata);
 	if( ERROR_SUCCESS != err || type != REG_SZ)
 		return TRUE;
 	strBuf = data;
@@ -316,7 +317,7 @@ BOOL CGameSetting::ReadRegistry()
 	// 전체 볼륨 사용 여부
 	cbdata = 1024;
 	memset(data, 0, 1024);
-	err = RegQueryValueEx(hKeyRet, _T("MASTER") , NULL, &type, data, &cbdata);
+	err = IniRegQueryValueEx(hKeyRet, _T("MASTER") , NULL, &type, data, &cbdata);
 	if( ERROR_SUCCESS != err || type != REG_DWORD)
 		return TRUE;
 	m_bVolume = *((LPWORD)data);
@@ -324,7 +325,7 @@ BOOL CGameSetting::ReadRegistry()
 	// 전체 볼륨 Value
 	cbdata = 1024;
 	memset(data, 0, 1024);
-	err = RegQueryValueEx(hKeyRet, _T("MainVolume") , NULL, &type, data, &cbdata);
+	err = IniRegQueryValueEx(hKeyRet, _T("MainVolume") , NULL, &type, data, &cbdata);
 	if( ERROR_SUCCESS != err || type != REG_DWORD)
 		return TRUE;
 	m_dwMainVolume = *((LPWORD)data);
@@ -332,7 +333,7 @@ BOOL CGameSetting::ReadRegistry()
 	// 배경음악 사용 여부
 	cbdata = 1024;
 	memset(data, 0, 1024);
-	err = RegQueryValueEx(hKeyRet, _T("BGM") , NULL, &type, data, &cbdata);
+	err = IniRegQueryValueEx(hKeyRet, _T("BGM") , NULL, &type, data, &cbdata);
 	if( ERROR_SUCCESS != err || type != REG_DWORD)
 		return TRUE;
 	m_bBGM = *((LPWORD)data);
@@ -340,7 +341,7 @@ BOOL CGameSetting::ReadRegistry()
 	// 배경음악 Value
 	cbdata = 1024;
 	memset(data, 0, 1024);
-	err = RegQueryValueEx(hKeyRet, _T("BGMVolume") , NULL, &type, data, &cbdata);
+	err = IniRegQueryValueEx(hKeyRet, _T("BGMVolume") , NULL, &type, data, &cbdata);
 	if( ERROR_SUCCESS != err || type != REG_DWORD)
 		return TRUE;
 	m_dwBGMVolume = *((LPWORD)data);
@@ -348,7 +349,7 @@ BOOL CGameSetting::ReadRegistry()
 	// 효과음 사용 여부
 	cbdata = 1024;
 	memset(data, 0, 1024);
-	err = RegQueryValueEx(hKeyRet, _T("SOUND") , NULL, &type, data, &cbdata);
+	err = IniRegQueryValueEx(hKeyRet, _T("SOUND") , NULL, &type, data, &cbdata);
 	if( ERROR_SUCCESS != err || type != REG_DWORD)
 		return TRUE;
 	m_bSFXVolume = *((LPWORD)data);
@@ -356,7 +357,7 @@ BOOL CGameSetting::ReadRegistry()
 	// 효과음 Value
 	cbdata = 1024;
 	memset(data, 0, 1024);
-	err = RegQueryValueEx(hKeyRet, _T("SFXVolume") , NULL, &type, data, &cbdata);
+	err = IniRegQueryValueEx(hKeyRet, _T("SFXVolume") , NULL, &type, data, &cbdata);
 	if( ERROR_SUCCESS != err || type != REG_DWORD)
 		return TRUE;
 	m_dwSFXVolume = *((LPWORD)data);
@@ -365,7 +366,7 @@ BOOL CGameSetting::ReadRegistry()
 	cbdata = 1024;
 	memset(data, 0, 1024);
 
-	err = RegQueryValueEx(hKeyRet, _T("ScreenX") , NULL, &type, data, &cbdata);
+	err = IniRegQueryValueEx(hKeyRet, _T("ScreenX") , NULL, &type, data, &cbdata);
 	if( ERROR_SUCCESS != err || type != REG_DWORD)
 		return TRUE;
 	m_dwScreenWidth = *((LPWORD)data);
@@ -374,7 +375,7 @@ BOOL CGameSetting::ReadRegistry()
 	cbdata = 1024;
 	memset(data, 0, 1024);
 
-	err = RegQueryValueEx(hKeyRet, _T("ScreenY") , NULL, &type, data, &cbdata);
+	err = IniRegQueryValueEx(hKeyRet, _T("ScreenY") , NULL, &type, data, &cbdata);
 	if( ERROR_SUCCESS != err || type != REG_DWORD)
 		return TRUE;
 	m_dwScreenHeight = *((LPWORD)data);
@@ -401,10 +402,10 @@ BOOL CGameSetting::WriteRegistry()
 
 	strRegSubKey.Format(_T("%s%s"), REG_SUBKEY, strSubkey);
 
-	err = RegOpenKey(hKey, strRegSubKey, &hKeyRet);
+	err = IniRegOpenKey(hKey, strRegSubKey, &hKeyRet);
 	if(ERROR_SUCCESS != err)
 	{
-		RegCloseKey(hKeyRet);
+		IniRegCloseKey(hKeyRet);
 		hKey = HKEY_LOCAL_MACHINE;		
 	}
 
@@ -420,7 +421,7 @@ BOOL CGameSetting::WriteRegistry()
 	else
 		strcpy(strTmp,"FALSE");
 
-	err = RegSetValueEx(hKeyRet, _T("WindowedMode"), 0, REG_SZ, (BYTE*)strTmp, (DWORD)strlen(strTmp));
+	err = IniRegSetValueEx(hKeyRet, _T("WindowedMode"), 0, REG_SZ, (BYTE*)strTmp, (DWORD)strlen(strTmp));
 	if(ERROR_SUCCESS != err)
 		return FALSE;
 
@@ -428,75 +429,75 @@ BOOL CGameSetting::WriteRegistry()
 	float fObjRange = TMIN_RANGEOPTION + (TMAX_RANGEOPTION - TMIN_RANGEOPTION) * FLOAT(m_dwObjRange) / FLOAT(100);
 
 	sprintf(strTmp,"%f",fObjRange);
-	err = RegSetValueEx(hKeyRet, _T("OBJRange"), 0, REG_SZ, (BYTE*)strTmp, (DWORD)strlen(strTmp));
+	err = IniRegSetValueEx(hKeyRet, _T("OBJRange"), 0, REG_SZ, (BYTE*)strTmp, (DWORD)strlen(strTmp));
 
 	if(ERROR_SUCCESS != err)
 		return FALSE;
 
 	// 배경그림자
 	memcpy(data, &m_bBGShadow, sizeof(BOOL));
-	err = RegSetValueEx(hKeyRet, _T("MapSHADOW"), 0, REG_DWORD, data, cbData1 );
+	err = IniRegSetValueEx(hKeyRet, _T("MapSHADOW"), 0, REG_DWORD, data, cbData1 );
 	if( ERROR_SUCCESS != err )
 		return FALSE;
 
 	// 던전 라이트 맵
 	memcpy(data, &m_bDLightMap, sizeof(BOOL));
-	err = RegSetValueEx(hKeyRet, _T("DLIGHTMAP"), 0, REG_DWORD, data, cbData1 );
+	err = IniRegSetValueEx(hKeyRet, _T("DLIGHTMAP"), 0, REG_DWORD, data, cbData1 );
 	if( ERROR_SUCCESS != err )
 		return FALSE;
 
 	// 배경 특수 효과
 	memcpy(data, &m_bBGSFX, sizeof(BOOL));
-	err = RegSetValueEx(hKeyRet, _T("MapSFX"), 0, REG_DWORD, data, cbData1 );
+	err = IniRegSetValueEx(hKeyRet, _T("MapSFX"), 0, REG_DWORD, data, cbData1 );
 	if( ERROR_SUCCESS != err )
 		return FALSE;
 
 	// 필드 라이트 맵
 	memcpy(data, &m_bFLightMap, sizeof(BOOL));
-	err = RegSetValueEx(hKeyRet, _T("FLIGHTMAP"), 0, REG_DWORD, data, cbData1);
+	err = IniRegSetValueEx(hKeyRet, _T("FLIGHTMAP"), 0, REG_DWORD, data, cbData1);
 	if( ERROR_SUCCESS != err )
 		return FALSE;
 
 	// 원경 이미지
 	memcpy(data, &m_bFarImg, sizeof(BOOL));
-	err = RegSetValueEx(hKeyRet, _T("FarIMAGE"), 0, REG_DWORD, data, cbData1);
+	err = IniRegSetValueEx(hKeyRet, _T("FarIMAGE"), 0, REG_DWORD, data, cbData1);
 	if( ERROR_SUCCESS != err )
 		return FALSE;
 
 	// 캐릭터 품질
 	memcpy(data, &m_dwObjDetailValue, sizeof(DWORD));
-	err = RegSetValueEx(hKeyRet, _T("ObjDETAIL"), 0, REG_DWORD, data, cbData);
+	err = IniRegSetValueEx(hKeyRet, _T("ObjDETAIL"), 0, REG_DWORD, data, cbData);
 	if( ERROR_SUCCESS != err )
 		return FALSE;
 
 	// 지형 품질
 	memcpy(data, &m_dwMapDetailValue, sizeof(DWORD));
-	err = RegSetValueEx(hKeyRet, _T("MapDETAIL"), 0, REG_DWORD, data, cbData);
+	err = IniRegSetValueEx(hKeyRet, _T("MapDETAIL"), 0, REG_DWORD, data, cbData);
 	if( ERROR_SUCCESS != err )
 		return FALSE;
 
 	// 텍스쳐 품질
 	memcpy(data, &m_dwTextureDetailValue, sizeof(DWORD));
-	err = RegSetValueEx(hKeyRet, _T("TextureDETAIL"), 0, REG_DWORD, data, cbData);
+	err = IniRegSetValueEx(hKeyRet, _T("TextureDETAIL"), 0, REG_DWORD, data, cbData);
 	if( ERROR_SUCCESS != err )
 		return FALSE;
 
 	// 전체 볼륨 사용여부
 	memset(data,0,sizeof(data));
 	memcpy(data, &m_bVolume, sizeof(BOOL));
-	err = RegSetValueEx(hKeyRet, _T("MASTER"), 0, REG_DWORD, data, cbData1);
+	err = IniRegSetValueEx(hKeyRet, _T("MASTER"), 0, REG_DWORD, data, cbData1);
 	if( ERROR_SUCCESS != err )
 		return FALSE;
 
 	// 배경음악 사용여부	
 	memcpy(data, &m_bBGM, sizeof(BOOL));
-	err = RegSetValueEx(hKeyRet, _T("BGM"), 0, REG_DWORD, data, cbData1);
+	err = IniRegSetValueEx(hKeyRet, _T("BGM"), 0, REG_DWORD, data, cbData1);
 	if( ERROR_SUCCESS != err )
 		return FALSE;
 
 	// 효과음 사용여부	
 	memcpy(data, &m_bSFXVolume, sizeof(BOOL));
-	err = RegSetValueEx(hKeyRet, _T("SOUND"), 0, REG_DWORD, data, cbData1);
+	err = IniRegSetValueEx(hKeyRet, _T("SOUND"), 0, REG_DWORD, data, cbData1);
 	if( ERROR_SUCCESS != err )
 		return FALSE;
 
@@ -504,31 +505,31 @@ BOOL CGameSetting::WriteRegistry()
 	// 전체 볼륨 값	
 	memset(data,0,sizeof(data) );
 	memcpy(data, &m_dwMainVolume, sizeof(DWORD));
-	err = RegSetValueEx(hKeyRet, _T("MainVolume"), 0, REG_DWORD, data, cbData);
+	err = IniRegSetValueEx(hKeyRet, _T("MainVolume"), 0, REG_DWORD, data, cbData);
 	if( ERROR_SUCCESS != err )
 		return FALSE;
 
 	// 배경음악 볼륨 값
 	memcpy(data, &m_dwBGMVolume, sizeof(DWORD));
-	err = RegSetValueEx(hKeyRet, _T("BGMVolume"), 0, REG_DWORD, data, cbData);
+	err = IniRegSetValueEx(hKeyRet, _T("BGMVolume"), 0, REG_DWORD, data, cbData);
 	if( ERROR_SUCCESS != err )
 		return FALSE;
 
 	// 효과음 볼륨 값
 	memcpy(data, &m_dwSFXVolume, sizeof(DWORD));
-	err = RegSetValueEx(hKeyRet, _T("SFXVolume"), 0, REG_DWORD, data, cbData);
+	err = IniRegSetValueEx(hKeyRet, _T("SFXVolume"), 0, REG_DWORD, data, cbData);
 	if( ERROR_SUCCESS != err )
 		return FALSE;
 
 	// 해상도 width
 	memcpy(data, &m_dwScreenWidth, sizeof(DWORD));
-	err = RegSetValueEx(hKeyRet, _T("ScreenX"), 0, REG_DWORD, data, cbData);
+	err = IniRegSetValueEx(hKeyRet, _T("ScreenX"), 0, REG_DWORD, data, cbData);
 	if( ERROR_SUCCESS != err )
 		return FALSE;
 
 	// 해상도 height
 	memcpy(data, &m_dwScreenHeight, sizeof(DWORD));
-	err = RegSetValueEx(hKeyRet, _T("ScreenY"), 0, REG_DWORD, data, cbData);
+	err = IniRegSetValueEx(hKeyRet, _T("ScreenY"), 0, REG_DWORD, data, cbData);
 	if( ERROR_SUCCESS != err )
 		return FALSE;
 

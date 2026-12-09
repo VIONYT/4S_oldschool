@@ -510,7 +510,13 @@ BOOL CTClientApp::InitInstance()
 		FALSE,
 		NULL);
 
-	SetRegistryKey(_T("Zemi Interactive"));
+	// settings go to 4Story.ini next to the exe (shared with the launcher) instead of the registry
+	TCHAR szIniFile[MAX_PATH];
+	GetModuleFileName(NULL, szIniFile, MAX_PATH);
+	LPTSTR pSlash = _tcsrchr(szIniFile, _T('\\'));
+	lstrcpy(pSlash ? pSlash + 1 : szIniFile, _T("4Story.ini"));
+	free((void *) m_pszProfileName);
+	m_pszProfileName = _tcsdup(szIniFile);
 	m_hAccel = LoadAccelerators(
 		m_hInstance,
 		MAKEINTRESOURCE(IDR_MAINFRAME));

@@ -25,3 +25,4 @@
 **/*.lib
 # local server config with DB credentials
 **/TServer.ini
+**/4Story.ini

@@ -2,6 +2,7 @@
 //
 
 #include "stdafx.h"
+#include "IniReg.h"
 #include "Unzip.h"
 
 #ifdef _KOR
@@ -351,16 +352,16 @@ BYTE CStoryDlg::ReadRegistry()
 
 	m_strRegSubKey.Format(_T("%s%s"), REG_SUBKEY, strSubkey);
 
-	int err = RegOpenKey(hKey, m_strRegSubKey, &hKeyRet);
+	int err = IniRegOpenKey(hKey, m_strRegSubKey, &hKeyRet);
 	if(ERROR_SUCCESS != err)
 	{
-		RegCloseKey(hKeyRet);
+		IniRegCloseKey(hKeyRet);
 		hKey = HKEY_CURRENT_USER;
 
 		bCurrent = TRUE;
 	}
 
-	err = RegCreateKey(hKey, m_strRegSubKey, &hKeyRet);
+	err = IniRegCreateKey(hKey, m_strRegSubKey, &hKeyRet);
 	if(ERROR_SUCCESS != err)
 		return FALSE;
 
@@ -370,7 +371,7 @@ BYTE CStoryDlg::ReadRegistry()
 
 	//version
 	memset(data, 0, 1024);
-	err = RegQueryValueEx(hKeyRet, REG_VALUE_VERSION, NULL, &type, data, &cbdata);
+	err = IniRegQueryValueEx(hKeyRet, REG_VALUE_VERSION, NULL, &type, data, &cbdata);
 	if( ERROR_SUCCESS != err || type != REG_DWORD)
 		return FALSE;
 
@@ -380,9 +381,13 @@ BYTE CStoryDlg::ReadRegistry()
 	//local path 
 	cbdata = 1024;
 	memset(data, 0, 1024);
-	err = RegQueryValueEx(hKeyRet, REG_VALUE_LOCAL, NULL, &type, data, &cbdata);
+	err = IniRegQueryValueEx(hKeyRet, REG_VALUE_LOCAL, NULL, &type, data, &cbdata);
 	if( ERROR_SUCCESS != err || type != REG_SZ)
-		return FALSE;
+	{
+		// no directory in 4Story.ini: the game is in the launcher's folder
+		CString strFile = IniRegFile();
+		lstrcpy((LPTSTR) data, strFile.Left(strFile.GetLength() - lstrlen(INIREG_FILE)));
+	}
 
 	m_strLocal = m_strDownload = data;
 	m_strDownload += _T("_download");
@@ -396,7 +401,7 @@ BYTE CStoryDlg::ReadRegistry()
 	//exe file
 	cbdata = 1024;
 	memset(data, 0, 1024);
-	err = RegQueryValueEx(hKeyRet, REG_VALUE_EXE, NULL, &type, data, &cbdata);
+	err = IniRegQueryValueEx(hKeyRet, REG_VALUE_EXE, NULL, &type, data, &cbdata);
 	if( ERROR_SUCCESS != err || type != REG_SZ)
 		return FALSE;
 
@@ -405,7 +410,7 @@ BYTE CStoryDlg::ReadRegistry()
 	//patch svr address
 	cbdata = 1024;
 	memset(data, 0, 1024);
-	err = RegQueryValueEx(hKeyRet, REG_VALUE_PATCHSVR, NULL, &type, data, &cbdata);
+	err = IniRegQueryValueEx(hKeyRet, REG_VALUE_PATCHSVR, NULL, &type, data, &cbdata);
 	if( ERROR_SUCCESS != err || type != REG_SZ)
 		return FALSE;
 
@@ -414,7 +419,7 @@ BYTE CStoryDlg::ReadRegistry()
 	//patch svr port
 	cbdata = 1024;
 	memset(data, 0, 1024);
-	err = RegQueryValueEx(hKeyRet, REG_VALUE_PATCHPORT, NULL, &type, data, &cbdata);
+	err = IniRegQueryValueEx(hKeyRet, REG_VALUE_PATCHPORT, NULL, &type, data, &cbdata);
 	if( ERROR_SUCCESS != err || type != REG_DWORD)
 		return FALSE;
 
@@ -424,7 +429,7 @@ BYTE CStoryDlg::ReadRegistry()
 	// Disclaimer
 	cbdata = 1024;
 	memset(data, 0, 1024);
-	err = RegQueryValueEx(hKeyRet, REG_VALUE_DISCLAIMER, NULL, &type, data, &cbdata);
+	err = IniRegQueryValueEx(hKeyRet, REG_VALUE_DISCLAIMER, NULL, &type, data, &cbdata);
 	if( ERROR_SUCCESS != err || type != REG_SZ)
 		m_bDisclaimer = FALSE;
 	else
@@ -440,17 +445,17 @@ BYTE CStoryDlg::ReadRegistry()
 #endif
 
 	//	PrePatch 처음 설치 체크
-	if(RegQueryValueEx(hKeyRet, _T("PrePatchFirst"), NULL, NULL, NULL, NULL) != ERROR_SUCCESS)
+	if(IniRegQueryValueEx(hKeyRet, _T("PrePatchFirst"), NULL, NULL, NULL, NULL) != ERROR_SUCCESS)
 	{
 		m_bFirstPrePatch = TRUE;
 
 		//version
-		err = RegSetValueEx(hKeyRet, _T("PrePatchFirst"), 0, REG_NONE, NULL, NULL);
+		err = IniRegSetValueEx(hKeyRet, _T("PrePatchFirst"), 0, REG_NONE, NULL, NULL);
 		if( ERROR_SUCCESS != err)
 			return FALSE;
 	}
 
-	RegCloseKey(hKeyRet);
+	IniRegCloseKey(hKeyRet);
 
 	if(bCurrent)
 	{
@@ -511,7 +516,7 @@ BYTE CStoryDlg::CopyRegistry()
 
 	m_strRegSubKey.Format(_T("%s%s"), REG_SUBKEY, strSubkey);
 
-	int err = RegCreateKey(hKey, m_strRegSubKey, &hKeyRet);
+	int err = IniRegCreateKey(hKey, m_strRegSubKey, &hKeyRet);
 	if(ERROR_SUCCESS != err)
 		return FALSE;
 
@@ -520,12 +525,12 @@ BYTE CStoryDlg::CopyRegistry()
 	DWORD   cbData = 4;
 
 	memcpy(data, &m_dwVersion, sizeof(DWORD));
-	err = RegSetValueEx(hKeyRet, REG_VALUE_VERSION, 0, REG_DWORD, data, cbData);
+	err = IniRegSetValueEx(hKeyRet, REG_VALUE_VERSION, 0, REG_DWORD, data, cbData);
 	if(ERROR_SUCCESS != err)
 		return FALSE;
 
 	LPCSTR strLocal = m_strLocal;
-	err = RegSetValueEx(
+	err = IniRegSetValueEx(
 		hKeyRet,
 		REG_VALUE_LOCAL, 
 		0, 
@@ -536,7 +541,7 @@ BYTE CStoryDlg::CopyRegistry()
 		return FALSE;
 
 	LPCSTR strGame = m_strGame;
-	err = RegSetValueEx(
+	err = IniRegSetValueEx(
 		hKeyRet,
 		REG_VALUE_EXE, 
 		0, 
@@ -547,7 +552,7 @@ BYTE CStoryDlg::CopyRegistry()
 		return FALSE;
 
 	LPCSTR strIP = m_strIP;
-	err = RegSetValueEx(
+	err = IniRegSetValueEx(
 		hKeyRet,
 		REG_VALUE_PATCHSVR, 
 		0, 
@@ -559,11 +564,11 @@ BYTE CStoryDlg::CopyRegistry()
 
 	DWORD dwPort = m_wPort;
 	memcpy(data, &dwPort, sizeof(DWORD));
-	err = RegSetValueEx(hKeyRet, REG_VALUE_PATCHPORT, 0, REG_DWORD, data, cbData);
+	err = IniRegSetValueEx(hKeyRet, REG_VALUE_PATCHPORT, 0, REG_DWORD, data, cbData);
 	if(ERROR_SUCCESS != err)
 		return FALSE;
 
-	RegCloseKey(hKeyRet);
+	IniRegCloseKey(hKeyRet);
 	return TRUE;
 }
 void CStoryDlg::LoadSkin()
@@ -1248,7 +1253,7 @@ BYTE CStoryDlg::SetVersion(DWORD dwVer)
 
 	m_strRegSubKey.Format(_T("%s%s"), REG_SUBKEY, strSubkey);
 
-	int err = RegCreateKey(hKey, m_strRegSubKey, &hKeyRet);
+	int err = IniRegCreateKey(hKey, m_strRegSubKey, &hKeyRet);
 	if(ERROR_SUCCESS != err)
 		return FALSE;
 
@@ -1258,11 +1263,11 @@ BYTE CStoryDlg::SetVersion(DWORD dwVer)
 
 	memcpy(data, &dwVer, sizeof(DWORD));
 
-	err = RegSetValueEx(hKeyRet, REG_VALUE_VERSION, 0, REG_DWORD, data, cbData);
+	err = IniRegSetValueEx(hKeyRet, REG_VALUE_VERSION, 0, REG_DWORD, data, cbData);
 	if(ERROR_SUCCESS != err)
 		return FALSE;
 
-	RegCloseKey(hKeyRet);
+	IniRegCloseKey(hKeyRet);
 	return TRUE;
 }
 void CStoryDlg::VerifyDirectory(LPCTSTR target, LPCTSTR path, BYTE bHaveFile)
@@ -1510,7 +1515,7 @@ BYTE CStoryDlg::WriteRegistry()
 
 	m_strRegSubKey.Format(_T("%s%s"), REG_SUBKEY, strSubkey);
 
-	int err = RegCreateKey(hKey, m_strRegSubKey, &hKeyRet);
+	int err = IniRegCreateKey(hKey, m_strRegSubKey, &hKeyRet);
 	if(ERROR_SUCCESS != err)
 		return FALSE;
 
@@ -1521,14 +1526,14 @@ BYTE CStoryDlg::WriteRegistry()
 
 	// window mode
 	//memcpy(data, &m_dwWindowMode, sizeof(DWORD));
-	//err = RegSetValueEx(hKeyRet, REG_VALUE_WINDOW, 0, REG_DWORD, data, cbData);
+	//err = IniRegSetValueEx(hKeyRet, REG_VALUE_WINDOW, 0, REG_DWORD, data, cbData);
 
 	if(m_dwWindowMode == 1)
 		strcpy(strBuf,"TRUE");
 	else
 		strcpy(strBuf,"FALSE");
 
-	err = RegSetValueEx(hKeyRet, REG_WINDOW, 0, REG_SZ, (BYTE*)strBuf, (DWORD)strlen(strBuf));
+	err = IniRegSetValueEx(hKeyRet, REG_WINDOW, 0, REG_SZ, (BYTE*)strBuf, (DWORD)strlen(strBuf));
 
 	if(ERROR_SUCCESS != err)
 		return FALSE;
@@ -1541,29 +1546,29 @@ BYTE CStoryDlg::WriteRegistry()
 	else
 		strcpy(strBuf,"FALSE");
 
-	err = RegSetValueEx(hKeyRet, REG_SHADER, 0, REG_SZ, (BYTE*)strBuf, (DWORD)strlen(strBuf));
+	err = IniRegSetValueEx(hKeyRet, REG_SHADER, 0, REG_SZ, (BYTE*)strBuf, (DWORD)strlen(strBuf));
 	if( ERROR_SUCCESS != err || type != REG_DWORD)
 		return FALSE;
 
 	// character mode // 캐릭터 품질
 	memcpy(data, &m_dwCharMode, sizeof(DWORD));
-	err = RegSetValueEx(hKeyRet, REG_CHARACTER, 0, REG_DWORD, data, cbData);
+	err = IniRegSetValueEx(hKeyRet, REG_CHARACTER, 0, REG_DWORD, data, cbData);
 	if( ERROR_SUCCESS != err || type != REG_DWORD)
 		return FALSE;
 
 	// paper matrix mode // 지형 품질
 	memcpy(data, &m_dwPaperMode, sizeof(DWORD));
-	err = RegSetValueEx(hKeyRet, REG_MAPDETAIL, 0, REG_DWORD, data, cbData);
+	err = IniRegSetValueEx(hKeyRet, REG_MAPDETAIL, 0, REG_DWORD, data, cbData);
 	if( ERROR_SUCCESS != err || type != REG_DWORD)
 		return FALSE;
 
 	// background mode // 텍스쳐 품질
 	memcpy(data, &m_dwBackMode, sizeof(DWORD));
-	err = RegSetValueEx(hKeyRet, REG_TEXDETAIL, 0, REG_DWORD, data, cbData);
+	err = IniRegSetValueEx(hKeyRet, REG_TEXDETAIL, 0, REG_DWORD, data, cbData);
 	if( ERROR_SUCCESS != err || type != REG_DWORD)
 		return FALSE;
 
-	RegCloseKey(hKeyRet);
+	IniRegCloseKey(hKeyRet);
 
 	return TRUE;
 }
@@ -1572,7 +1577,7 @@ BYTE CStoryDlg::CheakStartRegistry()
 {
 	HKEY hKeyRet;	
 
-	int err = RegOpenKey(HKEY_LOCAL_MACHINE, _T("Software\\Microsoft\\Windows\\CurrentVersion\\run"), &hKeyRet);
+	int err = RegOpenKey(HKEY_CURRENT_USER, _T("Software\\Microsoft\\Windows\\CurrentVersion\\run"), &hKeyRet);
 	if(ERROR_SUCCESS != err)
 	{
 		RegCloseKey(hKeyRet);
@@ -1592,7 +1597,7 @@ BYTE CStoryDlg::WriteStartRegistry(BYTE bCheak)
 {
 	HKEY hKeyRet;
 
-	int err = RegOpenKey(HKEY_LOCAL_MACHINE,_T("Software\\Microsoft\\Windows\\CurrentVersion\\run"), &hKeyRet);
+	int err = RegOpenKey(HKEY_CURRENT_USER,_T("Software\\Microsoft\\Windows\\CurrentVersion\\run"), &hKeyRet);
 	if(ERROR_SUCCESS != err)
 	{
 		RegCloseKey(hKeyRet);
@@ -1948,7 +1953,7 @@ BYTE CStoryDlg::SetDisclaimer(BYTE bDisclaimer)
 
 	m_strRegSubKey.Format(_T("%s%s"), REG_SUBKEY, strSubkey);
 
-	int err = RegCreateKey(hKey, m_strRegSubKey, &hKeyRet);
+	int err = IniRegCreateKey(hKey, m_strRegSubKey, &hKeyRet);
 	if(ERROR_SUCCESS != err)
 		return FALSE;
 
@@ -1961,11 +1966,11 @@ BYTE CStoryDlg::SetDisclaimer(BYTE bDisclaimer)
 	else
 		strcpy(strBuf,"FALSE");
 
-	err = RegSetValueEx(hKeyRet, REG_VALUE_DISCLAIMER, 0, REG_SZ, (BYTE*)strBuf, (DWORD)strlen(strBuf));
+	err = IniRegSetValueEx(hKeyRet, REG_VALUE_DISCLAIMER, 0, REG_SZ, (BYTE*)strBuf, (DWORD)strlen(strBuf));
 	if( ERROR_SUCCESS != err )
 		return FALSE;
 
-	RegCloseKey(hKeyRet);
+	IniRegCloseKey(hKeyRet);
 	return TRUE;
 }
 
@@ -2088,9 +2093,9 @@ BYTE CStoryDlg::CheckIsFirst()
 	strRegSubKey.Format(_T("%s%s"), REG_SUBKEY, strSubkey);
 
 	HKEY hKeyRet;
-	if( RegOpenKey( HKEY_CURRENT_USER, strRegSubKey, &hKeyRet ) != ERROR_SUCCESS )
+	if( IniRegOpenKey( HKEY_CURRENT_USER, strRegSubKey, &hKeyRet ) != ERROR_SUCCESS )
 	{
-		RegCloseKey(hKeyRet);
+		IniRegCloseKey(hKeyRet);
 		return FALSE;
 	}
 
@@ -2100,13 +2105,13 @@ BYTE CStoryDlg::CheckIsFirst()
 	BYTE	bReturn = TRUE;
 
 	memset(data, 0, 1024);
-	int err = RegQueryValueEx(hKeyRet, _T("IsFirst") , NULL, &type, data, &cbdata);
+	int err = IniRegQueryValueEx(hKeyRet, _T("IsFirst") , NULL, &type, data, &cbdata);
 	if( err == ERROR_SUCCESS)
 		bReturn = *((LPBYTE)data);
 
 	if( bReturn == FALSE )
 	{
-		RegCloseKey( hKeyRet );
+		IniRegCloseKey( hKeyRet );
 		return bReturn;
 	}
 
@@ -2114,14 +2119,14 @@ BYTE CStoryDlg::CheckIsFirst()
 	cbdata = sizeof( BOOL );
 	memset( data, 0, 1024 );
 	memcpy( data, &bSetData, sizeof( BOOL ) );
-	err = RegSetValueEx(hKeyRet, "IsFirst", 0, REG_DWORD, data, cbdata);
+	err = IniRegSetValueEx(hKeyRet, "IsFirst", 0, REG_DWORD, data, cbdata);
 	if( err != ERROR_SUCCESS  )
 	{
-		RegCloseKey( hKeyRet );
+		IniRegCloseKey( hKeyRet );
 		return bReturn;
 	}
 
-	RegCloseKey(hKeyRet);
+	IniRegCloseKey(hKeyRet);
 
 	return bReturn;
 }

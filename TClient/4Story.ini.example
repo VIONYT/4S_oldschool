@@ -1,0 +1,18 @@
+; 4Story.ini - client and launcher settings (replaces the registry keys under
+; HKLM/HKCU\Software\Zemi Interactive). Copy it as 4Story.ini into the game folder,
+; next to the launcher and TClient.exe: both read and write this one file.
+
+[PB]
+; patch version the installed files are at; the launcher updates it after each patch
+version=1
+; game folder, ending in \ ; leave it out to use the launcher's folder
+;directory=C:\Games\4Story\
+exe=TClient.exe
+; patch server (TPATCH_GSP in TServer.ini)
+address=127.0.0.1
+port=3715
+; disclaimer=TRUE once it was accepted (only builds with _DIS ask for it)
+
+[Settings]
+; written by the launcher's settings dialog and by the game; missing values get defaults
+WindowedMode=TRUE
