@@ -1,6 +1,6 @@
 ; TServer.ini - configuration for all servers (TServer.sln, TLogSvr, TInstallSvr) (replaces Server(All).reg).
 ; Copy to TServer.ini next to the server exe files and fill in your values.
-; Section = service name given at install (-Name ...), keys = the old registry value names.
+; Section = the name given with -Name on the command line (see StartServers.bat), keys = the old registry value names.
 ; Numbers are decimal or 0x hex. Keep this file out of git and readable only by the service account.
 ;
 ; DSN / GameDSN: an ODBC DSN name, or a full connection string so no ODBC DSN is needed, e.g.
@@ -62,9 +62,9 @@ ServerID=1
 Port=3816
 
 ; Log server: the section is the exe name without .exe (4SLogSvr.exe -> [4SLogSvr]).
-; The old setup renamed the exe per instance, e.g. TLOG0.exe -> [TLOG0].
+; For more log servers copy the exe under another name, e.g. TLOG1.exe -> [TLOG1].
 ; It connects with DRIVER={sql server};SERVER=LOGDBIP;DATABASE=LOGDBNAME, no ODBC DSN needed.
-[TLOG0]
+[4SLogSvr]
 IP=192.168.1.32
 PORT=7000
 LOGDBIP=127.0.0.1,1433

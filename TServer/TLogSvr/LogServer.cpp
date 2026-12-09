@@ -12,6 +12,7 @@
 
 #include "stdafx.h"
 #include "../TNetLib/TConfig.h"
+#include "../TNetLib/TConsole.h"
 #include "resource.h"
 #include "LogServer.h"
 
@@ -942,7 +943,11 @@ extern "C" int WINAPI _tWinMain(HINSTANCE hInstance, HINSTANCE /*hPrevInstance*/
 		}
     } 
 
-    _Module.Start();
+    // console program instead of a Windows service
+    _Module.m_bService = FALSE;
+    TConsoleInit(_Module.m_szFname);
+    _Module.Run();
+    TConsoleDone();
 
     // When we get here, the service has been stopped
     return _Module.m_status.dwWin32ExitCode;

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../TNetLib/TConsole.h"
+
 
 #define ON_RECEIVE(p)							case p : return On##p( pDB, pGROUP, pUser, packet);
 
@@ -315,6 +317,18 @@ public:
 		::CloseServiceHandle(hSCM);
 
 		return TRUE;
+	}
+	// Run as a console program instead of a Windows service: needs neither the SCM nor the HKCR\AppID entry
+	HRESULT Start(int nShowCmd) throw()
+	{
+		m_bService = FALSE;
+		m_dwThreadID = GetCurrentThreadId();
+		TConsoleInit(m_szServiceName);
+
+		m_status.dwWin32ExitCode = Run(nShowCmd);
+		TConsoleDone();
+
+		return m_status.dwWin32ExitCode;
 	}
 	HRESULT PreMessageLoop( int nShowCmd);
 	HRESULT PostMessageLoop();
