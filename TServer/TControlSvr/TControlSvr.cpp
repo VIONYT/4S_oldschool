@@ -1,6 +1,7 @@
 // TControlSvr.cpp : WinMain의 구현입니다.
 
 #include "stdafx.h"
+#include "../TNetLib/TConfig.h"
 #include "TControlSvr.h"
 #include "TControlSvrModule.h"
 
@@ -202,14 +203,14 @@ DWORD CTControlSvrModule::LoadConfig()
 	strRegKey.Format(_T("SYSTEM\\CurrentControlSet\\Services\\%s\\Config"), m_szServiceName);
 #endif
 
-	int nERROR = RegCreateKey( hOpenKey, strRegKey, &hKey);
+	int nERROR = TConfigOpenKey(m_szServiceName, hOpenKey, strRegKey, &hKey);
 	if( nERROR != ERROR_SUCCESS )
 		return EC_INITSERVICE_OPENREG;
 
 	// Load game database password
 	dwLength = ONE_KBYTE;
-	nERROR = RegQueryValueEx(
-		hKey,
+	nERROR = TConfigQueryValue(
+		m_szServiceName, hKey,
 		_T("DBPasswd"),
 		NULL,
 		NULL,
@@ -220,8 +221,8 @@ DWORD CTControlSvrModule::LoadConfig()
 
 	// Load DB user ID
 	dwLength = ONE_KBYTE;
-	nERROR = RegQueryValueEx(
-		hKey,
+	nERROR = TConfigQueryValue(
+		m_szServiceName, hKey,
 		_T("DBUser"),
 		NULL,
 		NULL,
@@ -232,8 +233,8 @@ DWORD CTControlSvrModule::LoadConfig()
 
 	// Load account database DSN
 	dwLength = ONE_KBYTE;
-	nERROR = RegQueryValueEx(
-		hKey,
+	nERROR = TConfigQueryValue(
+		m_szServiceName, hKey,
 		_T("DSN"),
 		NULL,
 		NULL,
@@ -244,8 +245,8 @@ DWORD CTControlSvrModule::LoadConfig()
 
 	// Load listen port
 	dwLength = sizeof(DWORD);
-	nERROR = RegQueryValueEx(
-		hKey,
+	nERROR = TConfigQueryValue(
+		m_szServiceName, hKey,
 		_T("Port"),
 		NULL,
 		NULL,
@@ -258,8 +259,8 @@ DWORD CTControlSvrModule::LoadConfig()
 
 	// AutoStartEnable
 	dwLength = sizeof(DWORD);
-	nERROR = RegQueryValueEx(
-		hKey,
+	nERROR = TConfigQueryValue(
+		m_szServiceName, hKey,
 		_T("AutoStart"),
 		NULL,
 		NULL,

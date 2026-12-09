@@ -1,0 +1,62 @@
+; TServer.ini - configuration for all servers of TServer.sln (replaces Server(All).reg).
+; Copy to TServer.ini next to the server exe files and fill in your values.
+; Section = service name given at install (-Name ...), keys = the old registry value names.
+; Numbers are decimal or 0x hex. Keep this file out of git and readable only by the service account.
+;
+; DSN / GameDSN: an ODBC DSN name, or a full connection string so no ODBC DSN is needed, e.g.
+;   DSN=Driver={ODBC Driver 18 for SQL Server};Server=127.0.0.1,1433;Database=TGLOBAL_GSP;TrustServerCertificate=yes
+; DBUser / DBPasswd are added to the connection string as UID / PWD.
+; AutoStart (TCTRL_GSP): the key being present turns it on, remove the line to turn it off.
+
+[TCTRL_GSP]
+DBPasswd=CHANGE_ME
+DBUser=sa
+DSN=TGLOBAL_GSP
+Port=7442
+
+[TLOGIN_GSP]
+DBPasswd=CHANGE_ME
+DBUser=sa
+DSN=TGLOBAL_GSP
+Port=4816
+ServerID=1
+LogIP=192.168.1.32
+LogPort=7000
+
+[TMAP_GSP]
+GamePasswd=CHANGE_ME
+DBUser=sa
+GameDSN=TGAME_GSP
+WorldIP=192.168.1.32
+GroupID=1
+ServerID=1
+GamePort=5816
+WorldPort=3816
+LogIP=192.168.1.32
+LogPort=7000
+
+[TPATCH_GSP]
+DBPasswd=CHANGE_ME
+DBUser=sa
+DSN=TGLOBAL_GSP
+GroupID=1
+ServerID=1
+Port=3715
+
+[TRELAY_GSP]
+WorldIP=192.168.1.32
+GroupID=1
+ServerID=1
+RelayPort=4016
+WorldPort=3816
+LogIP=192.168.1.32
+LogPort=7000
+ControlIP=192.168.1.32
+
+[TWORLD_GSP]
+DBPasswd=CHANGE_ME
+DBUser=sa
+DSN=TGAME_GSP
+GroupID=1
+ServerID=1
+Port=3816

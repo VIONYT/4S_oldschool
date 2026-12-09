@@ -1,4 +1,5 @@
 #include "stdafx.h"
+#include "../TNetLib/TConfig.h"
 #include "TMapSvr.h"
 #include "TMapSvrModule.h"
 
@@ -509,14 +510,14 @@ DWORD CTMapSvrModule::LoadConfig()
 	strRegKey.Format(_T("SYSTEM\\CurrentControlSet\\Services\\%s\\Config"), m_szServiceName);
 #endif
 
-	int nERROR = RegCreateKey( hOpenKey, strRegKey, &hKey);
+	int nERROR = TConfigOpenKey(m_szServiceName, hOpenKey, strRegKey, &hKey);
 	if( nERROR != ERROR_SUCCESS )
 		return EC_INITSERVICE_OPENREG;
 
 	// Load game database password
 	dwLength = ONE_KBYTE;
-	nERROR = RegQueryValueEx(
-		hKey,
+	nERROR = TConfigQueryValue(
+		m_szServiceName, hKey,
 		_T("GamePasswd"),
 		NULL,
 		NULL,
@@ -527,8 +528,8 @@ DWORD CTMapSvrModule::LoadConfig()
 
 	// Load DB user ID
 	dwLength = ONE_KBYTE;
-	nERROR = RegQueryValueEx(
-		hKey,
+	nERROR = TConfigQueryValue(
+		m_szServiceName, hKey,
 		_T("DBUser"),
 		NULL,
 		NULL,
@@ -539,8 +540,8 @@ DWORD CTMapSvrModule::LoadConfig()
 
 	// Load game database DSN
 	dwLength = ONE_KBYTE;
-	nERROR = RegQueryValueEx(
-		hKey,
+	nERROR = TConfigQueryValue(
+		m_szServiceName, hKey,
 		_T("GameDSN"),
 		NULL,
 		NULL,
@@ -551,8 +552,8 @@ DWORD CTMapSvrModule::LoadConfig()
 
 	// Load world server IP
 	dwLength = ONE_KBYTE;
-	nERROR = RegQueryValueEx(
-		hKey,
+	nERROR = TConfigQueryValue(
+		m_szServiceName, hKey,
 		_T("WorldIP"),
 		NULL,
 		NULL,
@@ -563,8 +564,8 @@ DWORD CTMapSvrModule::LoadConfig()
 
 	// Load group ID
 	dwLength = sizeof(DWORD);
-	nERROR = RegQueryValueEx(
-		hKey,
+	nERROR = TConfigQueryValue(
+		m_szServiceName, hKey,
 		_T("GroupID"),
 		NULL,
 		NULL,
@@ -577,8 +578,8 @@ DWORD CTMapSvrModule::LoadConfig()
 
 	// Load server ID
 	dwLength = sizeof(DWORD);
-	nERROR = RegQueryValueEx(
-		hKey,
+	nERROR = TConfigQueryValue(
+		m_szServiceName, hKey,
 		_T("ServerID"),
 		NULL,
 		NULL,
@@ -591,8 +592,8 @@ DWORD CTMapSvrModule::LoadConfig()
 
 	// Load listen port
 	dwLength = sizeof(DWORD);
-	nERROR = RegQueryValueEx(
-		hKey,
+	nERROR = TConfigQueryValue(
+		m_szServiceName, hKey,
 		_T("GamePort"),
 		NULL,
 		NULL,
@@ -605,8 +606,8 @@ DWORD CTMapSvrModule::LoadConfig()
 
 	// Load world server port
 	dwLength = sizeof(DWORD);
-	nERROR = RegQueryValueEx(
-		hKey,
+	nERROR = TConfigQueryValue(
+		m_szServiceName, hKey,
 		_T("WorldPort"),
 		NULL,
 		NULL,
@@ -621,8 +622,8 @@ DWORD CTMapSvrModule::LoadConfig()
 	
     //	Load LogServer UDP IP
 	dwLength = ONE_KBYTE;
-	nERROR = RegQueryValueEx( 
-		hKey, 
+	nERROR = TConfigQueryValue( 
+		m_szServiceName, hKey, 
 		_T("LogIP"), 
 		NULL, 
 		NULL, 
@@ -639,8 +640,8 @@ DWORD CTMapSvrModule::LoadConfig()
 
 	//	Load LogServer UDP PORT
 	dwLength = sizeof(DWORD);
-	nERROR = RegQueryValueEx(
-		hKey,
+	nERROR = TConfigQueryValue(
+		m_szServiceName, hKey,
 		_T("LogPort"),
 		NULL,
 		NULL,

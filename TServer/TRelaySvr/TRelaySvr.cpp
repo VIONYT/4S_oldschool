@@ -1,6 +1,7 @@
 // TRelaySvr.cpp : WinMain의 구현입니다.
 
 #include "stdafx.h"
+#include "../TNetLib/TConfig.h"
 #include "resource.h"
 #include "TRelaySvr.h"
 #include "TRelaySvrModule.h"
@@ -200,14 +201,14 @@ DWORD CTRelaySvrModule::LoadConfig()
 	strRegKey.Format(_T("SYSTEM\\CurrentControlSet\\Services\\%s\\Config"), m_szServiceName);
 #endif
 
-	int nERROR = RegCreateKey( hOpenKey, strRegKey, &hKey);
+	int nERROR = TConfigOpenKey(m_szServiceName, hOpenKey, strRegKey, &hKey);
 	if( nERROR != ERROR_SUCCESS )
 		return EC_INITSERVICE_OPENREG;
 
 	// Load world server IP
 	dwLength = ONE_KBYTE;
-	nERROR = RegQueryValueEx(
-		hKey,
+	nERROR = TConfigQueryValue(
+		m_szServiceName, hKey,
 		_T("WorldIP"),
 		NULL,
 		NULL,
@@ -218,8 +219,8 @@ DWORD CTRelaySvrModule::LoadConfig()
 
 	// Load control server IP
 	dwLength = ONE_KBYTE;
-	nERROR = RegQueryValueEx(
-		hKey,
+	nERROR = TConfigQueryValue(
+		m_szServiceName, hKey,
 		_T("ControlIP"),
 		NULL,
 		NULL,
@@ -230,8 +231,8 @@ DWORD CTRelaySvrModule::LoadConfig()
 
 	// Load group ID
 	dwLength = sizeof(DWORD);
-	nERROR = RegQueryValueEx(
-		hKey,
+	nERROR = TConfigQueryValue(
+		m_szServiceName, hKey,
 		_T("GroupID"),
 		NULL,
 		NULL,
@@ -244,8 +245,8 @@ DWORD CTRelaySvrModule::LoadConfig()
 
 	// Load server ID
 	dwLength = sizeof(DWORD);
-	nERROR = RegQueryValueEx(
-		hKey,
+	nERROR = TConfigQueryValue(
+		m_szServiceName, hKey,
 		_T("ServerID"),
 		NULL,
 		NULL,
@@ -258,8 +259,8 @@ DWORD CTRelaySvrModule::LoadConfig()
 
 	// Load listen port
 	dwLength = sizeof(DWORD);
-	nERROR = RegQueryValueEx(
-		hKey,
+	nERROR = TConfigQueryValue(
+		m_szServiceName, hKey,
 		_T("RelayPort"),
 		NULL,
 		NULL,
@@ -272,8 +273,8 @@ DWORD CTRelaySvrModule::LoadConfig()
 
 	// Load world server port
 	dwLength = sizeof(DWORD);
-	nERROR = RegQueryValueEx(
-		hKey,
+	nERROR = TConfigQueryValue(
+		m_szServiceName, hKey,
 		_T("WorldPort"),
 		NULL,
 		NULL,
@@ -288,8 +289,8 @@ DWORD CTRelaySvrModule::LoadConfig()
 	
     //	Load LogServer UDP IP
 	dwLength = ONE_KBYTE;
-	nERROR = RegQueryValueEx( 
-		hKey, 
+	nERROR = TConfigQueryValue( 
+		m_szServiceName, hKey, 
 		_T("LogIP"), 
 		NULL, 
 		NULL, 
@@ -306,8 +307,8 @@ DWORD CTRelaySvrModule::LoadConfig()
 
 	//	Load LogServer UDP PORT
 	dwLength = sizeof(DWORD);
-	nERROR = RegQueryValueEx(
-		hKey,
+	nERROR = TConfigQueryValue(
+		m_szServiceName, hKey,
 		_T("LogPort"),
 		NULL,
 		NULL,

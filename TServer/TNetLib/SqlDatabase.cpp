@@ -42,10 +42,26 @@ BOOL CSqlDatabase::Open(LPCTSTR lpszDsn,
 		return FALSE;
 	}
 
-	sqlret = SQLConnect( m_hdbc,
-		(SQLCHAR*)lpszDsn, SQL_NTS,
-		(SQLCHAR*)lpszUser, SQL_NTS, 
-		(SQLCHAR*)lpszPasswd, SQL_NTS);
+	if( _tcschr(lpszDsn, _T('=')) )
+	{
+		// "DSN" holds a full ODBC connection string (Driver=...;Server=...;Database=...), so no ODBC DSN is needed
+		CString strConn(lpszDsn);
+		if( lpszUser && lpszUser[0] )
+		{
+			CString strPasswd(lpszPasswd);
+			strPasswd.Replace(_T("}"), _T("}}"));
+			strConn.AppendFormat(_T(";UID={%s};PWD={%s}"), lpszUser, (LPCTSTR) strPasswd);
+		}
+
+		sqlret = SQLDriverConnect( m_hdbc, NULL,
+			(SQLCHAR*)(LPCTSTR)strConn, SQL_NTS,
+			NULL, 0, NULL, SQL_DRIVER_NOPROMPT);
+	}
+	else
+		sqlret = SQLConnect( m_hdbc,
+			(SQLCHAR*)lpszDsn, SQL_NTS,
+			(SQLCHAR*)lpszUser, SQL_NTS, 
+			(SQLCHAR*)lpszPasswd, SQL_NTS);
 	if( TSQL_FAIL( sqlret ) )
 	{		
 		Close();
