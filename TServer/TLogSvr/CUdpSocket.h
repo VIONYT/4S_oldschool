@@ -7,7 +7,7 @@
 #include "XptrList.h"
 #include "TMemPool.h"
 #include "ODBCDatabase.h"
-#include "../../TProtocol/LogPacket.h"
+#include "LogPacket.h"
 
 
 class CUdpSocket 

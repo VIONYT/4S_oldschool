@@ -11,6 +11,7 @@
 
 
 #include "stdafx.h"
+#include "../TNetLib/TConfig.h"
 #include "resource.h"
 #include "LogServer.h"
 
@@ -549,7 +550,7 @@ BOOL CServiceModule::ConfigLoad()
 	strRegKey.Format(_T("SYSTEM\\CurrentControlSet\\Services\\%s\\Config"), m_szFname);
 
 
-	int nERROR = RegCreateKey( hOpenKey, strRegKey, &hKey);
+	int nERROR = TConfigOpenKey(m_szFname, hOpenKey, strRegKey, &hKey);
 	if( nERROR != ERROR_SUCCESS )
 	{
 		LogFileWrite( "(X) Log Server Registry Error");
@@ -557,8 +558,8 @@ BOOL CServiceModule::ConfigLoad()
 	}
 
 	//	Log Server IP
-	dwLength = ONE_KBYTE;
-	nERROR = RegQueryValueEx(hKey,  _T("IP"),  NULL,  NULL,  (LPBYTE) &m_szLogSvrIPAddr, &dwLength);
+	dwLength = sizeof(m_szLogSvrIPAddr);
+	nERROR = TConfigQueryValue(m_szFname, hKey,  _T("IP"),  NULL,  NULL,  (LPBYTE) &m_szLogSvrIPAddr, &dwLength);
 
 	if( nERROR != ERROR_SUCCESS )
 	{
@@ -568,7 +569,7 @@ BOOL CServiceModule::ConfigLoad()
 
 	//	Log Server Port
 	dwLength = sizeof(DWORD);
-	nERROR = RegQueryValueEx(hKey, _T("PORT"), NULL, NULL, (LPBYTE) &dwValue, &dwLength);
+	nERROR = TConfigQueryValue(m_szFname, hKey, _T("PORT"), NULL, NULL, (LPBYTE) &dwValue, &dwLength);
 	
 	if( nERROR != ERROR_SUCCESS )
 	{
@@ -581,8 +582,8 @@ BOOL CServiceModule::ConfigLoad()
 
 
 	//	Log Server DB IP Address
-	dwLength = ONE_KBYTE;
-	nERROR = RegQueryValueEx(hKey,  _T("LOGDBIP"),  NULL,  NULL,  (LPBYTE) &m_szLogDBIPAddr, &dwLength);
+	dwLength = sizeof(m_szLogDBIPAddr);
+	nERROR = TConfigQueryValue(m_szFname, hKey,  _T("LOGDBIP"),  NULL,  NULL,  (LPBYTE) &m_szLogDBIPAddr, &dwLength);
 
 	if( nERROR != ERROR_SUCCESS )
 	{
@@ -592,8 +593,8 @@ BOOL CServiceModule::ConfigLoad()
 
 
 	//	Log Server DB Name
-	dwLength = ONE_KBYTE;
-	nERROR = RegQueryValueEx(hKey,  _T("LOGDBNAME"),  NULL,  NULL,  (LPBYTE) &m_szLogDBName, &dwLength);
+	dwLength = sizeof(m_szLogDBName);
+	nERROR = TConfigQueryValue(m_szFname, hKey,  _T("LOGDBNAME"),  NULL,  NULL,  (LPBYTE) &m_szLogDBName, &dwLength);
 
 	if( nERROR != ERROR_SUCCESS )
 	{
@@ -644,8 +645,8 @@ BOOL CServiceModule::ConfigLoad()
 
 #else
 
-	dwLength = ONE_KBYTE;
-	nERROR = RegQueryValueEx(hKey,  _T("LOGDBID"),  NULL,  NULL,  (LPBYTE) &m_szDBID, &dwLength);
+	dwLength = sizeof(m_szDBID);
+	nERROR = TConfigQueryValue(m_szFname, hKey,  _T("LOGDBID"),  NULL,  NULL,  (LPBYTE) &m_szDBID, &dwLength);
 
 	if( nERROR != ERROR_SUCCESS )
 	{
@@ -653,8 +654,8 @@ BOOL CServiceModule::ConfigLoad()
 		return FALSE;
 	}
 
-	dwLength = ONE_KBYTE;
-	nERROR = RegQueryValueEx(hKey,  _T("LOGDBPWD"),  NULL,  NULL,  (LPBYTE) &m_szDBPWD, &dwLength);
+	dwLength = sizeof(m_szDBPWD);
+	nERROR = TConfigQueryValue(m_szFname, hKey,  _T("LOGDBPWD"),  NULL,  NULL,  (LPBYTE) &m_szDBPWD, &dwLength);
 	if( nERROR != ERROR_SUCCESS )
 	{
 		LogFileWrite( "(X) Log Server Registry Error [LOGDBNAME]");

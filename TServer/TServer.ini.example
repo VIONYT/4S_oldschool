@@ -1,4 +1,4 @@
-; TServer.ini - configuration for all servers of TServer.sln (replaces Server(All).reg).
+; TServer.ini - configuration for all servers (TServer.sln, TLogSvr, TInstallSvr) (replaces Server(All).reg).
 ; Copy to TServer.ini next to the server exe files and fill in your values.
 ; Section = service name given at install (-Name ...), keys = the old registry value names.
 ; Numbers are decimal or 0x hex. Keep this file out of git and readable only by the service account.
@@ -60,3 +60,22 @@ DSN=TGAME_GSP
 GroupID=1
 ServerID=1
 Port=3816
+
+; Log server: the section is the exe name without .exe (4SLogSvr.exe -> [4SLogSvr]).
+; The old setup renamed the exe per instance, e.g. TLOG0.exe -> [TLOG0].
+; It connects with DRIVER={sql server};SERVER=LOGDBIP;DATABASE=LOGDBNAME, no ODBC DSN needed.
+[TLOG0]
+IP=192.168.1.32
+PORT=7000
+LOGDBIP=127.0.0.1,1433
+LOGDBNAME=TLOG0
+LOGDBID=sa
+LOGDBPWD=CHANGE_ME
+
+; Install server: section = service name given with -Name at install.
+[TINSTALL_GSP]
+DBPasswd=CHANGE_ME
+DBUser=sa
+DSN=TGLOBAL_GSP
+; no port in the old .reg: set the one your install server listens on
+Port=0

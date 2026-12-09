@@ -1,6 +1,7 @@
 // TInstallSvr.cpp : WinMain의 구현입니다.
 
 #include "stdafx.h"
+#include "../TNetLib/TConfig.h"
 #include "TInstallSvr.h"
 #include "TInstallSvrModule.h"
 
@@ -153,14 +154,14 @@ DWORD CTInstallSvrModule::LoadConfig()
 	strRegKey.Format(_T("SYSTEM\\CurrentControlSet\\Services\\%s\\Config"), m_szServiceName);
 #endif
 
-	int nERROR = RegCreateKey( hOpenKey, strRegKey, &hKey);
+	int nERROR = TConfigOpenKey(m_szServiceName, hOpenKey, strRegKey, &hKey);
 	if( nERROR != ERROR_SUCCESS )
 		return EC_INITSERVICE_OPENREG;
 
 	// Load game database password
 	dwLength = ONE_KBYTE;
-	nERROR = RegQueryValueEx(
-		hKey,
+	nERROR = TConfigQueryValue(
+		m_szServiceName, hKey,
 		_T("DBPasswd"),
 		NULL,
 		NULL,
@@ -171,8 +172,8 @@ DWORD CTInstallSvrModule::LoadConfig()
 
 	// Load DB user ID
 	dwLength = ONE_KBYTE;
-	nERROR = RegQueryValueEx(
-		hKey,
+	nERROR = TConfigQueryValue(
+		m_szServiceName, hKey,
 		_T("DBUser"),
 		NULL,
 		NULL,
@@ -183,8 +184,8 @@ DWORD CTInstallSvrModule::LoadConfig()
 
 	// Load account database DSN
 	dwLength = ONE_KBYTE;
-	nERROR = RegQueryValueEx(
-		hKey,
+	nERROR = TConfigQueryValue(
+		m_szServiceName, hKey,
 		_T("DSN"),
 		NULL,
 		NULL,
@@ -195,8 +196,8 @@ DWORD CTInstallSvrModule::LoadConfig()
 
 	// Load listen port
 	dwLength = sizeof(DWORD);
-	nERROR = RegQueryValueEx(
-		hKey,
+	nERROR = TConfigQueryValue(
+		m_szServiceName, hKey,
 		_T("Port"),
 		NULL,
 		NULL,

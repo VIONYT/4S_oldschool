@@ -16,6 +16,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "TPatchSvr", "TPatchSvr\TPat
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "TRelaySvr", "TRelaySvr\TRelaySvr.vcxproj", "{FFA27E87-2307-44EA-BFB1-B6F5CE73D566}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "4SLogServer", "TLogSvr\4SLogServer.vcxproj", "{53D141C1-E93E-4BD5-A1C3-42DD8F2B2DAE}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x86 = Debug|x86
@@ -61,6 +63,11 @@ Global
 		{FFA27E87-2307-44EA-BFB1-B6F5CE73D566}.No Build|x86.Build.0 = Release|Win32
 		{FFA27E87-2307-44EA-BFB1-B6F5CE73D566}.Release|x86.ActiveCfg = Release|Win32
 		{FFA27E87-2307-44EA-BFB1-B6F5CE73D566}.Release|x86.Build.0 = Release|Win32
+		{53D141C1-E93E-4BD5-A1C3-42DD8F2B2DAE}.Debug|x86.ActiveCfg = Debug|Win32
+		{53D141C1-E93E-4BD5-A1C3-42DD8F2B2DAE}.Debug|x86.Build.0 = Debug|Win32
+		{53D141C1-E93E-4BD5-A1C3-42DD8F2B2DAE}.No Build|x86.ActiveCfg = Release|Win32
+		{53D141C1-E93E-4BD5-A1C3-42DD8F2B2DAE}.Release|x86.ActiveCfg = Release|Win32
+		{53D141C1-E93E-4BD5-A1C3-42DD8F2B2DAE}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

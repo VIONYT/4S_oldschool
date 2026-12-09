@@ -6,7 +6,7 @@
 
 #define STRICT
 #ifndef _WIN32_WINNT
-#define _WIN32_WINNT 0x0500
+#define _WIN32_WINNT 0x0A00	// current MFC/ATL refuse Windows 2000 (0x0500)
 #endif
 #define _ATL_APARTMENT_THREADED
 
@@ -47,7 +47,7 @@ using namespace std;
 
 // #define _REGCRYPT
 
-#include "../../TProtocol/LogPacket.h"
+#include "LogPacket.h"		// TClient\TProtocol, see include directories
 
 
 #define ONE_KBYTE			(1024)
